@@ -14,6 +14,7 @@ from douban_group_topic.discussion import (
     write_csv,
 )
 from douban_group_topic.http_client import build_client
+from douban_group_topic.detect import detect_layout_file
 from douban_group_topic.offline import extract_posts_from_html
 
 app = typer.Typer(
@@ -33,8 +34,25 @@ def parse_gallery(
     output: Path = typer.Option(Path("posts_data.csv"), "--output", "-o"),
 ) -> None:
     """Gallery feed snapshot (div.gallery-topic-item) → posts_data.csv."""
+    layout = detect_layout_file(input)
+    if layout == "unknown":
+        typer.echo("Warning: unrecognized HTML layout; trying gallery parser anyway.")
+    elif layout == "discussion-table":
+        typer.echo(
+            "Detected discussion table HTML. Prefer: save a gallery feed page, or "
+            "`douban-group crawl list <group_id>` for live data."
+        )
     count = extract_posts_from_html(input, output)
     typer.echo(f"Wrote {count} rows → {output}")
+
+
+@parse_app.command("auto")
+def parse_auto(
+    input: Path = typer.Option(Path("text.html"), "--input", "-i"),
+    output: Path = typer.Option(Path("posts_data.csv"), "--output", "-o"),
+) -> None:
+    """Detect layout and run gallery parser (discussion table → hint only)."""
+    parse_gallery(input=input, output=output)
 
 
 @crawl_app.command("list")
