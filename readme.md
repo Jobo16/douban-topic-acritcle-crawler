@@ -1,56 +1,36 @@
-# 豆瓣帖子数据提取工具
+# Douban group topic extractor
 
-一个用于从豆瓣小组页面提取帖子数据的Python工具，可以将帖子信息解析并导出为CSV格式。
+[![Python 3.11+](https://img.shields.io/badge/python-3.11+-blue.svg)](https://www.python.org/)
+[![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
+[![Agent Skill](https://img.shields.io/badge/Cursor-Skill-8A2BE2)](.cursor/skills/douban-group-topic/SKILL.md)
 
-## 功能特性
+**豆瓣小组帖子抓取（本地）** — offline gallery HTML → CSV, plus optional live discussion crawl.
 
-- 提取帖子作者信息
-- 提取帖子创作时间
-- 提取回应数和点赞数
-- 提取帖子URL和内容
-- 自动处理图片帖子和不完整内容
-- 导出为CSV格式，支持Excel打开
+> Repository slug keeps the historical typo `acritcle` for URL continuity.
 
-## 环境要求
-
-- Python 3.x
-- beautifulsoup4
-
-## 安装依赖
+## Quick start
 
 ```bash
-pip install beautifulsoup4
+pip install -e .
+
+# Offline: save group page as text.html, then:
+douban-group parse gallery
+# or python main.py
+
+# Live (needs logged-in cookie):
+export DOUBAN_COOKIE='...'
+douban-group crawl list <group_id> -n 3 -o output/discussion_list.csv
+douban-group crawl topics -i output/discussion_list.csv -d output --limit 10
 ```
 
-## 使用方法
+## Agent / Cursor
 
-1. **获取HTML文件**
-   - 在浏览器（推荐Chrome）中打开豆瓣小组页面
-   - 右键选择"另存为" → "网页，全部"
-   - 将文件命名为 `text.html`
-   - 将文件放到项目根目录下
+Skill path: [`.cursor/skills/douban-group-topic/SKILL.md`](.cursor/skills/douban-group-topic/SKILL.md)
 
-2. **运行程序**
-   ```bash
-   python main.py
-   ```
+## Credits
 
-3. **查看结果**
-   - 程序会在同目录下生成 `posts_data.csv` 文件
-   - 可用Excel或其他表格软件打开查看
+See [ATTRIBUTION.md](ATTRIBUTION.md). Patterns from [KKCHANNEL-kk/douban_group_spider](https://github.com/KKCHANNEL-kk/douban_group_spider).
 
-## 输出格式
+## Compliance
 
-CSV文件包含以下字段：
-- 作者
-- 创作时间
-- 回应数
-- 点赞数
-- 帖子URL
-- 帖子内容
-
-## 注意事项
-
-- 确保HTML文件完整保存，包含所有帖子数据
-- 程序会自动跳过无效或不完整的帖子
-- 对于纯图片帖子，内容字段会显示"此帖只有图片"
+Personal or authorized research only. Respect [Douban terms](https://www.douban.com/about).
